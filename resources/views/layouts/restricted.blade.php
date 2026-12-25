@@ -9,7 +9,7 @@
 </head>
 <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-    <header class="wrap site-header">
+    <header class="wrap site-header site-header--admin">
         <a class="brand" href="{{ route('dashboard') }}">Beatriz <span>&amp;</span> Kathy<small>Área restrita</small></a>
         <nav class="nav nav--admin" aria-label="Navegação da área restrita">
             <div class="nav-bar">

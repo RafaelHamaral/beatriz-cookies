@@ -586,6 +586,24 @@ h1, h2, h3, p, li, td, th, label, .brand, .lede, .about-text { overflow-wrap: an
 }
 .nav-links .inline-form { display: block; }
 .nav-links .notification-badge { margin-left: auto; }
+.nav-links .notification-badge { flex-shrink: 0; }
+
+.site-header--admin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+.site-header--admin .nav { width: 100%; }
+.nav--admin .nav-links a, .nav--admin .nav-links button {
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .storefront .site-header { flex-direction: column; align-items: stretch; }
+    .storefront .nav { width: 100%; }
+}
 
 .button, button, .config-button, .nav-links a {
     max-width: 100%;
@@ -671,23 +689,32 @@ input, select, textarea, button, .button, summary { scroll-margin-bottom: 12rem;
 }
 @media (min-width: 1100px) {
     .site-header { flex-direction: row; align-items: center; }
-    .nav--admin { flex: 1 1 20rem; }
     .nav--admin .nav-disclosure { display: none; }
     .nav--admin .nav-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.15rem 0.35rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 0.5rem;
     }
-    .nav--admin .nav-bar a,
-    .nav--admin .nav-bar button,
-    .nav--admin .nav-bar .inline-form { flex: 0 0 auto; }
+    .nav--admin .nav-bar .inline-form { display: flex; margin: 0; min-width: 0; }
     .nav--admin .nav-bar a,
     .nav--admin .nav-bar button {
-        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.4rem;
+        width: 100%;
+        min-width: 0;
         min-height: 44px;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--paper);
+        color: var(--chocolate);
+        text-align: left;
+        overflow-wrap: anywhere;
     }
+    .nav--admin .nav-bar .notification-badge { flex-shrink: 0; margin-left: auto; }
 }
 @media (max-height: 500px) {
     .cookie-notice { max-height: 42dvh; }
